@@ -1,0 +1,111 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.decorations {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Balon */
+.balloon {
+    position: absolute;
+    width: 100px; /* Ukuran lebih besar */
+    cursor: pointer;
+    animation: floatUp 6s infinite ease-in-out;
+}
+
+.balloon1 { left: 10%; top: 100%; animation-delay: 0s; }
+.balloon2 { left: 30%; top: 100%; animation-delay: 1s; }
+.balloon3 { right: 30%; top: 100%; animation-delay: 2s; }
+.balloon4 { right: 10%; top: 100%; animation-delay: 3s; }
+
+/* Balon di atas kanan & kiri */
+.pop-balloon {
+    width: 120px; /* Lebih besar */
+    position: absolute;
+    top: 10px;
+    cursor: pointer;
+    animation: none; /* Hapus animasi */
+}
+
+.left { left: 5%; }
+.right { right: 5%; }
+
+
+/* Bunga */
+.flower {
+    position: absolute;
+    width: 70px; /* Ukuran lebih besar */
+    animation: sway 4s infinite ease-in-out;
+}
+
+.flower1 { bottom: 5%; left: 5%; }
+.flower2 { bottom: 5%; right: 5%; }
+.flower3 { bottom: 10%; left: 20%; }
+.flower4 { bottom: 10%; right: 20%; }
+
+/* Animasi */
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+@keyframes sway {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.login-container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 320px;
+    position: relative;
+    z-index: 10;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #ff6600;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e65c00;
+}
+
+#error-message {
+    margin-top: 10px;
+    font-size: 14px;
+}
+

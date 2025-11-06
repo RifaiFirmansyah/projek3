@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macuk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="decorations">
+        <!-- Balon -->
+        <img src="balon-removebg-preview.png" class="balloon balloon1">
+        <img src="balon-removebg-preview.png" class="balloon balloon2">
+        <img src="balon-removebg-preview.png" class="balloon balloon3">
+        <img src="balon-removebg-preview.png" class="balloon balloon4">
+
+        <!-- Bunga -->
+        <img src="bunga-removebg-preview.png" class="flower flower1">
+        <img src="bunga-removebg-preview.png" class="flower flower2">
+        <img src="bunga-removebg-preview.png" class="flower flower3">
+        <img src="bunga-removebg-preview.png" class="flower flower4">
+
+        <!-- meletus -->
+        <img src="balon-removebg-preview.png" class="balloon pop-balloon left">
+        <img src="balon-removebg-preview.png" class="balloon pop-balloon right">
+    </div>
+
+    <div class="login-container">
+        <h2>Login</h2>
+        <form onsubmit="return checkLogin(event)">
+            <input type="text" id="username" placeholder="Nama Kamu" required>
+            <input type="password" id="password" placeholder="Umur Kamu Sekarang🥰" required>
+            <p id="error-message"></p>
+            <button type="submit">kuy</button>
+        </form>
+    </div>
+
+    
+
+    <script>
+        function checkLogin(event) {
+            event.preventDefault(); // Mencegah reload halaman
+
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+            let errorMessage = document.getElementById("error-message");
+
+            if (username === "nur amalina" && password === "19") {
+                window.location.href = "home.html"; // Arahkan ke halaman utama
+            } else {
+                errorMessage.textContent = "masa itu aja gatau";
+                errorMessage.style.color = "red";
+            }
+        }
+
+        // Tambahkan efek interaktif pada balon (bergerak saat diklik)
+        document.querySelectorAll('.balloon').forEach(balloon => {
+            balloon.addEventListener('click', function() {
+                this.style.transform = `translateY(-100vh) rotate(${Math.random() * 360}deg)`;
+                this.style.transition = "transform 2s ease-out";
+                setTimeout(() => {
+                    this.style.transform = `translateY(0) rotate(0deg)`;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
